@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 LINE = (
@@ -7,7 +8,8 @@ LINE = (
 
 
 def main() -> None:
-    output = Path("/output/entry.txt")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output = output_dir / "entry.txt"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(LINE + "\n", encoding="utf-8")
 
